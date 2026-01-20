@@ -20,19 +20,9 @@ This repository provides production-ready ComfyUI nodes for the AI/ML API video 
 - `aimlapi_node_registry.py` – Central node registration consumed by `__init__.py`
 
 ## Installation
-1. Copy all `.py` files from this repository into a folder inside `ComfyUI/custom_nodes`, for example:
-   ```
-   mkdir -p ~/ComfyUI/custom_nodes/aimlapi_nodes
-   cp *.py ~/ComfyUI/custom_nodes/aimlapi_nodes/
-   ```
-2. Install dependencies inside the ComfyUI virtual environment:
-   ```
-   cd ~/ComfyUI
-   uv pip install requests pillow numpy torch
-   ```
-3. Restart ComfyUI so it scans the new custom node package.
-
-See `INSTALL_MANUAL.md` or `QUICKSTART.md` if you prefer scripted or step-by-step instructions.
+- **macOS/Linux:** run `./install_macos.sh [path-to-ComfyUI]`. The script defaults to `~/ComfyUI`, copies every module, and installs dependencies with `uv` (falling back to pip).
+- **Windows:** run `install_windows.bat [path-to-ComfyUI]` from a Developer Command Prompt or PowerShell. It mirrors the same steps using `%USERPROFILE%\ComfyUI` as the default target.
+- **Manual:** copy all `.py` files into a folder inside `ComfyUI/custom_nodes` and run `uv pip install requests pillow numpy torch` inside the ComfyUI virtual environment.
 
 ## Obtaining an API Key
 Create or log into your AI/ML API account and generate a key at https://aimlapi.com/app/keys. The nodes expose an `api_key` input with the ComfyUI password widget so the value stays masked on screen. You can also feed the key through hidden inputs or environment variables if you need fully headless execution.
@@ -58,12 +48,10 @@ Each node returns a video URL plus the generation ID so you can chain downloads 
 1. Create a virtual environment or reuse ComfyUI’s `uv` environment.
 2. Run `PYTHONPYCACHEPREFIX=/tmp python -m py_compile *.py` before sending pull requests to catch syntax issues without cluttering the repo with `__pycache__`.
 3. Keep API-specific logic inside the dedicated node module and extend the shared helper file only when multiple nodes will use the new functionality.
-4. Update `README.md`, `QUICKSTART.md`, and `AGENTS.md` whenever you add or rename nodes so downstream users have accurate docs.
+4. Update `README.md` and `AGENTS.md` whenever you add or rename nodes so downstream users have accurate docs.
 
 ## Troubleshooting
 - If a node fails with `API request failed`, review the exact status code and message surfaced in the exception.
 - Confirm your key has quota and that the selected model supports the provided parameters (for example, Veo fast first/last only allows 720p or 1080p output).
-- Use `FIXED_THE_BUG.md` for historical context on the previous API mismatches.
-
 ## License
 Released under the MIT License. See `__init__.py` for version and author metadata.
