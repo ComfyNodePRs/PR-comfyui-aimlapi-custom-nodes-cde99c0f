@@ -33,13 +33,17 @@ echo ""
 
 # Copy files
 echo "Copying node files..."
-cp aimlapi_image_nodes.py "$CUSTOM_NODES_DIR/"
 cp __init__.py "$CUSTOM_NODES_DIR/"
+cp AGENTS.md "$CUSTOM_NODES_DIR/"
+cp aimlapi_node_registry.py "$CUSTOM_NODES_DIR/"
+cp aimlapi_shared.py "$CUSTOM_NODES_DIR/"
+cp aimlapi_image_generator.py "$CUSTOM_NODES_DIR/"
+cp aimlapi_image_editor.py "$CUSTOM_NODES_DIR/"
+cp aimlapi_video_generator.py "$CUSTOM_NODES_DIR/"
+cp aimlapi_video_with_audio.py "$CUSTOM_NODES_DIR/"
+cp aimlapi_video_first_last.py "$CUSTOM_NODES_DIR/"
 [ -f requirements.txt ] && cp requirements.txt "$CUSTOM_NODES_DIR/"
 [ -f README.md ] && cp README.md "$CUSTOM_NODES_DIR/"
-[ -f BATCHING_GUIDE.md ] && cp BATCHING_GUIDE.md "$CUSTOM_NODES_DIR/"
-[ -f TROUBLESHOOTING.md ] && cp TROUBLESHOOTING.md "$CUSTOM_NODES_DIR/"
-[ -f EXAMPLES.md ] && cp EXAMPLES.md "$CUSTOM_NODES_DIR/"
 [ -f example_workflow.json ] && cp example_workflow.json "$CUSTOM_NODES_DIR/"
 
 echo "Files copied successfully!"
@@ -80,14 +84,14 @@ if [ -n "$PYTHON_CMD" ]; then
         uv pip install --python "$PYTHON_CMD" requests pillow numpy 2>/dev/null
         
         if [ $? -eq 0 ]; then
-            echo "✅ Dependencies installed with uv"
+            echo "Dependencies installed with uv"
         else
-            echo "⚠️  uv install failed, trying pip..."
+            echo "uv install failed, trying pip..."
             "$PYTHON_CMD" -m pip install requests pillow numpy 2>/dev/null
             if [ $? -eq 0 ]; then
-                echo "✅ Dependencies installed with pip"
+                echo "Dependencies installed with pip"
             else
-                echo "⚠️  Could not install dependencies automatically"
+                echo "Could not install dependencies automatically"
                 echo "Please install manually: uv pip install requests pillow numpy"
             fi
         fi
@@ -96,9 +100,9 @@ if [ -n "$PYTHON_CMD" ]; then
         "$PYTHON_CMD" -m pip install requests pillow numpy 2>/dev/null
         
         if [ $? -eq 0 ]; then
-            echo "✅ Dependencies installed with pip"
+            echo "Dependencies installed with pip"
         else
-            echo "⚠️  Could not install dependencies automatically"
+            echo "Could not install dependencies automatically"
             echo "Please install manually:"
             echo "  cd $COMFYUI_DIR"
             echo "  uv pip install requests pillow numpy"
@@ -121,7 +125,6 @@ echo "Files installed in:"
 echo "  $CUSTOM_NODES_DIR"
 echo ""
 echo "Documentation:"
-echo "  README.md - Full documentation"
-echo "  INSTALL_MANUAL.md - Manual installation guide"
-echo "  TROUBLESHOOTING.md - Common issues"
+echo "  README.md - Usage and installation details"
+echo "  AGENTS.md - Development guidelines"
 echo "==================================================="
