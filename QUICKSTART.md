@@ -1,6 +1,7 @@
 # Quick Start for Your Setup
 
 ## Your Configuration
+
 - **ComfyUI**: Desktop App at `/Applications/ComfyUI.app/`
 - **User Directory**: `/Users/konrad/ComfyUI/`
 - **Python**: `/Users/konrad/ComfyUI/.venv/bin/python`
@@ -29,6 +30,7 @@ chmod +x install.sh
 ```
 
 The updated script now:
+
 - Detects `uv` automatically
 - Finds your ComfyUI `.venv` Python
 - Works with desktop app structure
@@ -40,6 +42,7 @@ After restarting ComfyUI:
 
 1. **Look in the node menu** for category: "AI/ML API"
 2. **Check console logs** for:
+
    ```
    0.0 seconds: /Users/konrad/ComfyUI/custom_nodes/aimlapi_nodes
    ```
@@ -47,6 +50,7 @@ After restarting ComfyUI:
 ## Do You Already Have Dependencies?
 
 Quick check:
+
 ```bash
 /Users/konrad/ComfyUI/.venv/bin/python -c "import requests, PIL, numpy, torch; print('✅ All good!')"
 ```
@@ -58,17 +62,20 @@ If it says "✅ All good!" then you don't need to install anything!
 If needed:
 
 **Option 1: Using uv (recommended for you)**
+
 ```bash
 cd ~/ComfyUI
 uv pip install requests pillow numpy
 ```
 
 **Option 2: Using pip directly**
+
 ```bash
 /Users/konrad/ComfyUI/.venv/bin/python -m pip install requests pillow numpy
 ```
 
 **Option 3: Activate venv first**
+
 ```bash
 cd ~/ComfyUI
 source .venv/bin/activate
@@ -78,11 +85,13 @@ pip install requests pillow numpy
 ## Verify the Node Files
 
 Check that these files exist:
+
 ```bash
 ls -l ~/ComfyUI/custom_nodes/aimlapi_nodes/
 ```
 
 You should see:
+
 - `aimlapi_image_nodes.py` (the main node)
 - `__init__.py` (required for Python imports)
 
@@ -98,7 +107,8 @@ You should see:
 ## Get Your API Key
 
 Before you can use the nodes:
-1. Go to https://aimlapi.com/app/keys
+
+1. Go to <https://aimlapi.com/app/keys>
 2. Generate a new API key
 3. Copy it
 4. Paste into the node's `api_key` field (will show as ******)
@@ -106,6 +116,7 @@ Before you can use the nodes:
 ## Quick Test Workflow
 
 **Simple test:**
+
 1. Add node: `AI/ML API Image Generator`
 2. Set:
    - `api_key`: [your key]
@@ -117,6 +128,7 @@ Before you can use the nodes:
 5. Queue prompt
 
 **You should see debug logs in console:**
+
 ```
 [AI/ML API] Requesting with payload: {...}
 [AI/ML API] Response received: ['data']
@@ -126,21 +138,25 @@ Before you can use the nodes:
 ## Troubleshooting
 
 ### "No module named 'requests'"
+
 ```bash
 cd ~/ComfyUI
 uv pip install requests pillow
 ```
 
 ### "No AI/ML API category"
+
 - Check files are in: `~/ComfyUI/custom_nodes/aimlapi_nodes/`
 - Restart ComfyUI completely
 - Check console for errors
 
 ### "403 Forbidden"
+
 - Check API key is valid
-- Check credit balance at https://aimlapi.com/app/billing
+- Check credit balance at <https://aimlapi.com/app/billing>
 
 ### Still Issues?
+
 See `TROUBLESHOOTING.md` for comprehensive guide.
 
 ---

@@ -1,52 +1,45 @@
 # v1.2.0 Release Summary - Critical Bug Fixes ✅
 
-## YOU WERE RIGHT! 🎯
-
-The 403 error was indeed a **bug in my code**, not your setup or API key. Your curl command worked because it was sending the **correct parameters**, while my node was sending **wrong parameters** that the API rejected.
-
-## What Was Wrong
-
-### The Main Bug: Wrong Parameter Names
-
-| Model | What I Sent (WRONG ❌) | What I Should Send (CORRECT ✅) |
-|-------|----------------------|--------------------------------|
-| Seedream | `"image_size": "2K"` | `"size": "2048x2048"` |
-| All models | Missing `response_format` | `"response_format": "url"` |
-| Seedream | Missing `guidance_scale` | `"guidance_scale": 3.5` |
-
 ## What's Fixed in v1.2.0
 
-### ✅ Correct API Parameters
+### Correct API Parameters
+
 - Seedream now uses `size` with pixel dimensions (e.g., "2048x2048")
 - All requests include `response_format: "url"`
 - Seedream includes `guidance_scale` parameter
 - Model-specific parameters match the API specification exactly
 
-### ✅ Hidden API Keys
+### Hidden API Keys
+
 - API key field now uses `password: True`
 - Shows as ******** in ComfyUI UI
 - Much more secure!
 
-### ✅ Debug Logging
+### Debug Logging
+
 - Console shows what's being sent to the API
 - Easy to verify correct parameters
 - Helps troubleshoot any future issues
 
-### ✅ Better Response Handling
+### Better Response Handling
+
 - Handles both `data` and `images` response formats
 - Works with Flux, Seedream, Nano Banana, etc.
 
 ## Files Updated
 
-**Core node file:**
+Core node file:
+
 - `aimlapi_image_nodes.py` - Completely rewritten with correct parameters
 
-**Documentation:**
+Documentation:
+
 - `FIXED_THE_BUG.md` - Detailed explanation of what was wrong
 - `CHANGELOG.md` - Version history with all changes
 - `__init__.py` - Updated to v1.2.0
 
-**Existing files (still included):**
+Existing files (still included):
+
 - `README.md` - Installation and usage guide
 - `TROUBLESHOOTING.md` - Common errors and solutions
 - `BATCHING_GUIDE.md` - How to use multiple images
@@ -58,33 +51,37 @@ The 403 error was indeed a **bug in my code**, not your setup or API key. Your c
 
 ### Quick Install
 
-1. **Download all files** from this package
+1. Download all files from this package
 
-2. **Navigate to custom nodes directory:**
+2. Navigate to custom nodes directory:
+
 ```bash
 cd /Users/konrad/ComfyUI/custom_nodes/aimlapi_nodes
 ```
 
-3. **Replace the old file:**
+1. Replace the old file:
+
 ```bash
 rm aimlapi_image_nodes.py
 # Copy the new aimlapi_image_nodes.py here
 ```
 
-4. **Restart ComfyUI**
+1. Restart ComfyUI
 
 ### Verify the Fix
 
 After restarting, you should see:
-- API key shown as ******* in the UI ✅
-- Debug logs in console showing request payload ✅
-- No more 403 errors! ✅
+
+- API key shown as ******* in the UI
+- Debug logs in console showing request payload
+- No more 403 errors!
 
 ## What To Expect Now
 
 ### Text-to-Image (Generator)
 
 **Seedream 4.5** will now send:
+
 ```json
 {
   "model": "bytedance/seedream-4-5",
@@ -97,6 +94,7 @@ After restarting, you should see:
 ```
 
 **Nano Banana Pro** will send:
+
 ```json
 {
   "model": "google/nano-banana-pro",
@@ -164,6 +162,7 @@ After updating, test these scenarios:
 ## Thank You! 🙏
 
 Thank you for:
+
 1. Providing your working TypeScript code as reference
 2. Catching the bug when you said "curl works fine"
 3. Requesting the API key be hidden
@@ -174,6 +173,7 @@ These were all excellent points that led to a much better, working implementatio
 ## Support
 
 If you encounter any issues:
+
 1. Check the debug logs in ComfyUI console
 2. Look for `[AI/ML API] Requesting with payload: ...`
 3. Compare with your working curl/TypeScript parameters
@@ -185,7 +185,3 @@ If you encounter any issues:
 - v1.1.1 - Better error messages
 - v1.1.0 - Improved batch support
 - v1.0.0 - Initial release (had bugs)
-
----
-
-**The node is now fixed and should work exactly like your curl commands!** 🎉
