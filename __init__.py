@@ -9,11 +9,11 @@ GitHub: https://github.com/yourusername/comfyui-aimlapi-nodes
 Documentation: https://docs.aimlapi.com
 """
 
-from .aimlapi_image_nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
+from .aimlapi_node_registry import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 
 __all__ = ['NODE_CLASS_MAPPINGS', 'NODE_DISPLAY_NAME_MAPPINGS']
 
 # Version info
 __version__ = "1.2.0"
-__author__ = "Your Name"
+__author__ = "Konrad Bujak"
 __license__ = "MIT"
